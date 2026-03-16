@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm sản phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%);
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-card h3 {
+            color: #1976d2;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+            color: white;
+        }
+        
+        .btn-cancel {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .btn-cancel:hover {
+            color: #1976d2;
+        }
+        
+        .error-alert {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .error-alert ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .error-alert li {
+            color: #d32f2f;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .error-alert strong {
+            color: #d32f2f;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="form-card">
+                    <h3><i class="bi bi-plus-circle me-2"></i>Thêm sản phẩm mới</h3>
+
+                    <% if(typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+                        <div class="error-alert">
+                            <strong><i class="bi bi-exclamation-triangle me-2"></i>Có lỗi xảy ra:</strong>
+                            <ul>
+                                <% errors.forEach(error => { %>
+                                    <li>
+                                        <%= error %>
+                                    </li>
+                                    <% }); %>
+                            </ul>
+                        </div>
+                        <% } %>
+
+                            <form action="/add" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                                <div class="mb-3">
+                                    <label class="form-label">Tên sản phẩm *</label>
+                                    <input type="text" name="name" class="form-control" required placeholder="Nhập tên sản phẩm (3-100 ký tự)">
+                                    <small class="text-muted d-block mt-1">Tối thiểu 3 ký tự, tối đa 100 ký tự</small>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label">Giá bán (VNĐ) *</label>
+                                        <input type="number" name="price" class="form-control" required placeholder="0" min="1" step="1000">
+                                        <small class="text-muted d-block mt-1">Phải lớn hơn 0</small>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label">Số lượng *</label>
+                                        <input type="number" name="unit_in_stock" class="form-control" required placeholder="0" min="0" step="1">
+                                        <small class="text-muted d-block mt-1">Tối thiểu là 0</small>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Hình ảnh *</label>
+                                    <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/gif,image/webp" required>
+                                    <small class="text-muted d-block mt-1">Định dạng: JPG, PNG, GIF, WebP (Tối đa 5MB)</small>
+                                </div>
+
+                                <button type="submit" class="btn btn-save w-100 py-2">
+                            <i class="bi bi-check-circle me-2"></i>Lưu sản phẩm
+                        </button>
+                                <a href="/" class="d-block text-center mt-3 btn-cancel">Hủy bỏ</a>
+                            </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

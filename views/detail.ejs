@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - ShopHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+        }
+
+        .detail-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 3rem;
+        }
+
+        .detail-image {
+            height: 450px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .detail-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .detail-content {
+            padding: 3rem;
+        }
+
+        .product-id {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .product-price-large {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+
+        .stock-info {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+            border-left: 4px solid #4facfe;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .stock-label {
+            color: #999;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stock-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #4facfe;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .stock-available {
+            background: rgba(79, 172, 254, 0.1);
+            color: #4facfe;
+            border: 1px solid rgba(79, 172, 254, 0.3);
+        }
+
+        .stock-limited {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .stock-unavailable {
+            background: rgba(245, 87, 108, 0.1);
+            color: #f5576c;
+            border: 1px solid rgba(245, 87, 108, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+            color: #333;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, #d0d0d0 0%, #c0c0c0 100%);
+            color: #333;
+            transform: translateY(-3px);
+        }
+
+        .btn-edit {
+            background: var(--secondary-gradient);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+            color: white;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-label {
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .detail-image {
+                height: 300px;
+            }
+
+            .detail-content {
+                padding: 1.5rem;
+            }
+
+            .product-title {
+                font-size: 1.8rem;
+            }
+
+            .product-price-large {
+                font-size: 2rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="detail-container">
+            <div class="row g-0">
+                <!-- Image Section -->
+                <div class="col-md-5 detail-image">
+                    <img src="<%= product.url_image %>" alt="<%= product.name %>">
+                </div>
+
+                <!-- Content Section -->
+                <div class="col-md-7 detail-content">
+                    <div class="product-id">
+                        <i class="bi bi-tag"></i> Mã sản phẩm: <%= product.id %>
+                    </div>
+
+                    <h1 class="product-title"><%= product.name %></h1>
+
+                    <div class="product-price-large">
+                        <%= Number(product.price).toLocaleString() %> ₫
+                    </div>
+
+                    <!-- Stock Info -->
+                    <div class="stock-info">
+                        <div class="stock-label"><i class="bi bi-box-seam"></i> Tồn Kho</div>
+                        <div class="stock-value"><%= product.unit_in_stock %> sản phẩm</div>
+                        <% if(product.unit_in_stock > 10) { %>
+                            <span class="stock-status stock-available">
+                                <i class="bi bi-check-circle"></i> Còn hàng
+                            </span>
+                        <% } else if(product.unit_in_stock > 0) { %>
+                            <span class="stock-status stock-limited">
+                                <i class="bi bi-exclamation-triangle"></i> Sắp hết
+                            </span>
+                        <% } else { %>
+                            <span class="stock-status stock-unavailable">
+                                <i class="bi bi-x-circle"></i> Hết hàng
+                            </span>
+                        <% } %>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <a href="/" class="btn btn-action btn-back">
+                            <i class="bi bi-arrow-left"></i> Quay Lại
+                        </a>
+                        <a href="/edit/<%= product.id %>" class="btn btn-action btn-edit">
+                            <i class="bi bi-pencil-square"></i> Chỉnh Sửa
+                        </a>
+                    </div>
+
+                    <!-- Specs Grid -->
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <div class="spec-icon">🏷️</div>
+                            <div class="spec-label">Giá Bán</div>
+                            <div class="spec-value"><%= Number(product.price).toLocaleString() %> ₫</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">📦</div>
+                            <div class="spec-label">Số Lượng</div>
+                            <div class="spec-value"><%= product.unit_in_stock %> cái</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon">✅</div>
+                            <div class="spec-label">Trạng Thái</div>
+                            <div class="spec-value"><% if(product.unit_in_stock > 0) { %>Có Sẵn<% } else { %>Hết Hàng<% } %></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
